@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanah Online Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+<img src="logo.jpg" alt="mylogo" class="logo2" width="60px"; height="60px";> <div class="logo">Amanah <span>Store</span></div>
+
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#epoxy">Epoxy Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="icons">
+    <i class="fas fa-search"></i>
+    <i class="fas fa-shopping-cart" onclick="openCart()"></i>
+    <i class="fas fa-bars" id="menuToggle"></i>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Amanah Online Store</h1>
+    <p>Shoes • Shirts • Life Easy Tools • Epoxy Works</p>
+    <a href="#products" class="btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <h2>Featured Products</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+     <img src="shoes.jpg" alt="shoes" width="100%" class="img-placeholder">
+      <h3>Premium Shoes</h3> <br>
+      <p class="price">$45.00</p> <br>
+      <button onclick="addToCart('Premium Shoes', 45)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="shirt1.png" alt="Shirt" width="100%" class="img-placeholder">
+      <h3>Modern Shirt</h3> <br>
+      <p class="price">$25.00</p> <br>
+      <button onclick="addToCart('Modern Shirt', 25)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="shirt2.jpeg" alt="Shirt" width="100%" class="img-placeholder">
+      <h3>Modern Shirt 2</h3> <br>
+      <p class="price">$30.00</p> <br>
+      <button onclick="addToCart('Life Easy Tool', 30)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- EPOXY SECTION -->
+<section id="epoxy" class="section alt">
+  <h2>Epoxy Works Gallery</h2>
+  <div class="epoxy-grid">
+    <img src="watch.jpg" alt="watch" width="90%" class="epoxy-item">
+     <img src="qur'an.jpg" alt="qur'an" width="90%" class="epoxy-item">
+     <img src="rekebot.jpg" alt="rekebot" width="90%" class="epoxy-item">
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About Amanah</h2>
+  <p class="about-text">
+    Amanah Online Store delivers quality and trusted products with modern style and affordable prices.
+    We focus on customer satisfaction and unique handmade epoxy creations.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+  <h2>Contact Us</h2>
+  <form class="contact-form">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="social-links">
+    <a href="https://www.tiktok.com/@ekru904"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="https://t.me/amanah_stor"><i class="fab fa-telegram"></i></a>
+  </div>
+</section>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-content">
+    <h3>Your Cart</h3>
+    <ul id="cartItems"></ul>
+    <p class="total">Total: $<span id="totalPrice">0</span></p>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2025 Amanah Online Store. All rights reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  total += price;
+  updateCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cartItems');
+  const totalPrice = document.getElementById('totalPrice');
+
+  cartItems.innerHTML = '';
+
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item.name + ' - $' + item.price;
+    cartItems.appendChild(li);
+  });
+
+  totalPrice.textContent = total;
+}
+
+function openCart() {
+  document.getElementById('cartModal').style.display = 'flex';
+}
+
+function closeCart() {
+  document.getElementById('cartModal').style.display = 'none';
+}
+
+// Mobile Menu
+const toggle = document.getElementById('menuToggle');
+const nav = document.getElementById('navbar');
+
+toggle.onclick = () => {
+  nav.classList.toggle('active');
+};
+</script>
+
+</body>
+</html>
